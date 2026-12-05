@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep the requested scrolling portfolio on the index route; section anchors are intentional because the brief requests smooth scrolling between sections.
+- Keep confirmed portfolio content in a browser-safe data module so filters, details and tests share one source.
+- Submit contact messages through the generated browser client with insert-only grants and RLS; private messages never have public read access.
+- Keep all visual roles and responsive portfolio styles in the global design system for consistent theming.
