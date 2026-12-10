@@ -4,12 +4,12 @@ import { ArrowUpRight, ArrowRight, Download, Github, MapPin, Sun, Moon, Menu, X,
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { ContactForm } from '@/components/portfolio/contact-form';
-import { projects, categories, filterProjects, skillGroups, type Project } from '@/lib/portfolio';
+import { projects, categories, filterProjects, skillGroups, profilePhoto, type Project } from '@/lib/portfolio';
 import hero from '@/assets/neural-background.asset.json';
 
 const title = 'Geeta Chaubey | AI/ML Developer & Software Developer';
 const description = 'Explore Geeta Chaubey’s AI, machine learning and software projects, data science internship, technical skills and engineering journey.';
-export const Route = createFileRoute('/')({ head: () => ({ meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }, { property: 'og:image', content: hero.url }, { name: 'twitter:image', content: hero.url }] }), component: Index });
+export const Route = createFileRoute('/')({ head: () => ({ meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: Index });
 const nav = [['Home','home'], ['About','about'], ['Experience','experience'], ['Skills','skills'], ['Projects','projects']];
 const icons = [Code2, BrainCircuit, ChartNoAxesCombined, Blocks, Cpu, Database];
 const services = [
@@ -39,14 +39,14 @@ function Index() {
    {menu && <nav aria-label="Mobile navigation" className="mobile-links">{[...nav,['Education','education'],['Services','services'],['Achievements','achievements'],['Contact','contact']].map(([label,id]) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{label}</a>)}</nav>}
   </div></header>
   <main>
-   <section id="home" className="hero"><img className="hero-art" src={hero.url} alt="" fetchPriority="high" /><div className="page-width hero-inner">
+   <section id="home" className="hero"><img className="hero-art" src={hero.url} alt="" fetchPriority="high" /><div className="page-width hero-inner"><div className="hero-grid">
     <div className="hero-copy entrance"><div className="hero-eyebrow"><span className="status-dot" />Aspiring developer. Lifelong learner.</div>
      <h1>Hi, I’m<br /><span>Geeta Chaubey.</span></h1>
      <p className="hero-role">AI/ML Developer <span className="text-primary">/</span> Data Science Enthusiast<br />& Software Developer</p>
      <p className="hero-description">I’m an Information Technology engineering student turning curiosity into code. Passionate about AI, data, and building practical solutions that make a difference.</p>
      <div className="hero-actions"><Button variant="hero" size="lg" asChild><a href="#projects">Explore my projects <ArrowUpRight /></a></Button><Button variant="heroOutline" size="lg" disabled title="Resume awaiting upload"><Download />Download Resume</Button></div>
      <div className="hero-socials"><Button variant="ghost" size="icon" asChild><a href="https://github.com/geetachaubey-pvt" target="_blank" rel="noreferrer" aria-label="Geeta’s GitHub" title="GitHub"><Github /></a></Button><span className="divider" /><MapPin size={14} /><span>Thane, Maharashtra, India</span><a href="#contact" className="font-semibold text-primary">Get in touch <ArrowUpRight className="inline size-3" /></a></div>
-    </div><div className="hero-index">01 <span /> A little curiosity. A lot of possibility.</div>
+    </div><div className="hero-portrait entrance"><div className="portrait-frame"><img src={profilePhoto.src} alt={profilePhoto.alt} width={360} height={800} fetchPriority="high" /></div></div></div><div className="hero-index">01 <span /> A little curiosity. A lot of possibility.</div>
    </div></section>
    <div className="facts-strip"><div className="page-width facts-inner"><div className="fact"><strong className="flex items-center gap-3"><GraduationCap className="text-primary" />IT Engineering</strong><small>Third Year · KC College of Engineering</small></div><div className="fact"><strong>6 projects</strong><small>Ideas brought to life</small></div><div className="fact"><strong>120 hours</strong><small>Data Science & Analytics training</small></div><div className="fact"><strong>Always learning</strong><small>AI · Data · Software</small></div></div></div>
    <section id="about" className="section"><div className="page-width about-grid"><div><SectionTitle number="02" label="About me" title="Curiosity is where it all starts.">An engineering student with a builder’s mindset and a growing passion for intelligent technology.</SectionTitle><div className="interest-tags">{['Artificial Intelligence','Data Science','Software Development'].map(t => <span className="tag" key={t}>{t}</span>)}</div></div><div className="bio"><p>I’m <strong className="text-foreground">Geeta Chaubey</strong>, an enthusiastic Information Technology student exploring the intersection of artificial intelligence, data, and software development.</p><p>Through my Data Science & Analytics internship at Imarticus Learning, I gained practical experience with Python, SQL, machine learning libraries, and Power BI. My learning journey also includes Docker, Jenkins, and GitHub.</p><p>I enjoy developing academic and personal projects, exploring Generative AI, and turning ideas into practical applications. My goal is to become a skilled AI/ML Developer and contribute to innovative, real-world technology solutions.</p></div></div></section>

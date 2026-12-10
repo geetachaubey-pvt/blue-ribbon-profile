@@ -4,8 +4,10 @@ import chatbot from '@/assets/chatbot.asset.json';
 import mcp from '@/assets/mcp.asset.json';
 import parking from '@/assets/parking.asset.json';
 import vehicle from '@/assets/vehicle.asset.json';
+import profilePhotoAsset from '@/assets/profile-photo.jpg.asset.json';
 import { z } from 'zod';
 
+export const profilePhoto = { src: profilePhotoAsset.url, alt: 'Geeta Chaubey, Information Technology engineering student' };
 export const internship = { organization: 'Imarticus Learning', start: '2026-06-01', end: '2026-08-11', hours: 120, grade: 'A' };
 export const projects = [
  { id: 'campus', name: 'CampusOS', subtitle: 'AI Smart Classroom & Timetable Management', category: 'Web Development', image: campus.url, description: 'An AI-powered platform that simplifies classroom management and timetable scheduling.', technologies: ['React.js', 'Node.js', 'PostgreSQL', 'Prisma', 'Groq API'], features: ['Smart timetable generation', 'Faculty availability management', 'Classroom allocation', 'Scheduling conflict detection', 'Classroom utilization', 'Admin dashboard', 'AI-powered assistance'] },
