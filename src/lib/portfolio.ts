@@ -29,3 +29,6 @@ export const skillGroups = [
  { title: 'Software Development & DevOps', skills: ['Git', 'GitHub', 'Docker', 'Jenkins', 'VS Code', 'IntelliJ IDEA', 'PyCharm', 'Google Colab'] },
  { title: 'Databases', skills: ['MySQL', 'MongoDB'] },
 ];
+
+/** Set to the uploaded resume file URL once Geeta provides it; until then the button asks via the contact form. */
+export const resumeUrl: string | null = null;

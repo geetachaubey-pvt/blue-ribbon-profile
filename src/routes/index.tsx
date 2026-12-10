@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, ArrowRight, Download, Github, MapPin, Sun, Moon, Menu, X, Code2, BrainCircuit, Database, ChartNoAxesCombined, Blocks, GraduationCap, BriefcaseBusiness, Award, Clock3, Mail, Cpu, ChevronDown, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Download, Github, MapPin, Sun, Moon, Menu, X, Code2, BrainCircuit, Database, ChartNoAxesCombined, Blocks, GraduationCap, BriefcaseBusiness, Award, Clock3, Mail, Cpu, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { ContactForm } from '@/components/portfolio/contact-form';
-import { projects, categories, filterProjects, skillGroups, profilePhoto, type Project } from '@/lib/portfolio';
+import { projects, categories, filterProjects, skillGroups, profilePhoto, resumeUrl, type Project } from '@/lib/portfolio';
 import hero from '@/assets/neural-background.asset.json';
 
 const title = 'Geeta Chaubey | AI/ML Developer & Software Developer';
@@ -34,7 +34,7 @@ function Index() {
  return <>
   <header className="site-header"><div className="page-width flex h-full items-center justify-between gap-5">
    <a href="#home" aria-label="Geeta Chaubey home" className="brand-mark">geeta<span className="text-primary">.</span></a>
-   <nav aria-label="Main navigation" className="desktop-nav">{nav.map(([label,id]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}<a href="#services">More <ChevronDown className="inline size-3" /></a></nav>
+   <nav aria-label="Main navigation" className="desktop-nav">{nav.map(([label,id]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}<a href="#services" className={active === 'services' ? 'active' : ''}>Services</a><a href="#contact" className={active === 'contact' ? 'active' : ''}>Contact</a></nav>
    <div className="flex items-center gap-3"><Button variant="ghost" size="icon" title={dark ? 'Switch to light mode' : 'Switch to dark mode'} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setDark(!dark)}>{dark ? <Sun /> : <Moon />}</Button><Button asChild className="hidden sm:inline-flex"><a href="#contact">Let’s talk <ArrowUpRight /></a></Button><Button variant="ghost" size="icon" className="mobile-menu" aria-label="Toggle navigation" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</Button></div>
    {menu && <nav aria-label="Mobile navigation" className="mobile-links">{[...nav,['Education','education'],['Services','services'],['Achievements','achievements'],['Contact','contact']].map(([label,id]) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{label}</a>)}</nav>}
   </div></header>
@@ -44,7 +44,7 @@ function Index() {
      <h1>Hi, I’m<br /><span>Geeta Chaubey.</span></h1>
      <p className="hero-role">AI/ML Developer <span className="text-primary">/</span> Data Science Enthusiast<br />& Software Developer</p>
      <p className="hero-description">I’m an Information Technology engineering student turning curiosity into code. Passionate about AI, data, and building practical solutions that make a difference.</p>
-     <div className="hero-actions"><Button variant="hero" size="lg" asChild><a href="#projects">Explore my projects <ArrowUpRight /></a></Button><Button variant="heroOutline" size="lg" disabled title="Resume awaiting upload"><Download />Download Resume</Button></div>
+     <div className="hero-actions"><Button variant="hero" size="lg" asChild><a href="#projects">Explore my projects <ArrowUpRight /></a></Button><Button variant="heroOutline" size="lg" asChild>{resumeUrl ? <a href={resumeUrl} download><Download />Download Resume</a> : <a href="#contact" title="Ask Geeta for her latest resume"><Download />Request Resume</a>}</Button></div>
      <div className="hero-socials"><Button variant="ghost" size="icon" asChild><a href="https://github.com/geetachaubey-pvt" target="_blank" rel="noreferrer" aria-label="Geeta’s GitHub" title="GitHub"><Github /></a></Button><span className="divider" /><MapPin size={14} /><span>Thane, Maharashtra, India</span><a href="#contact" className="font-semibold text-primary">Get in touch <ArrowUpRight className="inline size-3" /></a></div>
     </div><div className="hero-portrait entrance"><div className="portrait-frame"><img src={profilePhoto.src} alt={profilePhoto.alt} width={360} height={800} fetchPriority="high" /></div></div></div><div className="hero-index">01 <span /> A little curiosity. A lot of possibility.</div>
    </div></section>
